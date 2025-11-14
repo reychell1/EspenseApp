@@ -1,3 +1,39 @@
 <resources>
-    <string name="app_name">Espenseapp</string>
+    <string name="app_name">EspenseApp</string>
+
+    <string name="brand_name">ExpenseEase</string>
+    <string name="profile">Profile</string>
+    <string name="close">Close</string>
+    <string name="edit">Edit</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
+    <string name="type">Type</string>
+    <string name="date">Date</string>
+    <string name="my_transactions">My Transactions</string>
+    <string name="current_month_balance">Current month total balance</string>
+    <string name="recent">Recent</string>
+    <string name="search_hint">Search transactions...</string>
+    <string name="add_transaction">Add Transaction</string>
+    <string name="edit_transaction">Edit Transaction</string>
+    <string name="amount">Amount</string>
+    <string name="description">Description</string>
+    <string name="description_hint">Add a short note</string>
+    <string name="category">Category</string>
+    <string name="category_hint">Choose category</string>
+    <string name="income">Income</string>
+    <string name="expense">Expense</string>
+    <string name="upload_photo">Upload Receipt Photo</string>
+    <string name="save_transaction">Save Transaction</string>
+    <string name="toast_transaction_saved">Transaction saved</string>
+    <string name="toast_empty_fields">Amount and description cannot be empty</string>
+    <string name="toast_invalid_amount">Invalid amount format</string>
+    <string name="confirm_update_title">Confirm Update</string>
+    <string name="confirm_update_message">Are you sure you want to save these changes?</string>
+    <string name="transaction_detail">Transaction Detail</string>
+    <string name="delete_transaction">Delete Transaction</string>
+    <string name="delete_record_message">Are you sure you want to delete this record?</string>
+    <string name="delete_undone_message">This action cannot be undone.</string>
+    <string name="toast_transaction_deleted">Transaction deleted</string>
+
 </resources>
