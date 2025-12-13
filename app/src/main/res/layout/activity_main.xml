@@ -24,14 +24,6 @@
                 android:textColor="#757575"
                 android:textSize="18sp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:text="@string/profile"
-                android:textColor="#757575"
-                android:textSize="16sp" />
         </RelativeLayout>
 
         <LinearLayout
@@ -84,7 +76,9 @@
             android:layout_height="match_parent"
             android:layout_marginTop="8dp"
             android:divider="@null"
-            android:dividerHeight="10dp" />
+            android:dividerHeight="10dp"
+            android:scrollbars="vertical"
+            android:fadeScrollbars="false" />
 
     </LinearLayout>
 

@@ -1,6 +1,8 @@
 package com.example.espenseapp.ui
 
+import android.Manifest
 import android.app.Activity
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -16,6 +18,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.example.espenseapp.R
 import com.example.espenseapp.data.MemoryDataManager
@@ -39,6 +42,7 @@ class AddExpenseActivity : AppCompatActivity() {
 
     private lateinit var takePictureLauncher: ActivityResultLauncher<Uri>
     private lateinit var selectImageLauncher: ActivityResultLauncher<String>
+    private lateinit var requestCameraPermissionLauncher: ActivityResultLauncher<String>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -106,6 +110,15 @@ class AddExpenseActivity : AppCompatActivity() {
                 receiptImageView.visibility = View.VISIBLE
             }
         }
+
+        requestCameraPermissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
+            if (isGranted) {
+                tempImageUri = createTempImageUri()
+                takePictureLauncher.launch(tempImageUri)
+            } else {
+                Toast.makeText(this, "Camera permission is required to take photos", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     private fun populateFields(expense: Expense) {
@@ -168,8 +181,15 @@ class AddExpenseActivity : AppCompatActivity() {
             .setItems(options) { dialog, which ->
                 when (which) {
                     0 -> {
-                        tempImageUri = createTempImageUri()
-                        takePictureLauncher.launch(tempImageUri)
+                        when {
+                            ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED -> {
+                                tempImageUri = createTempImageUri()
+                                takePictureLauncher.launch(tempImageUri)
+                            }
+                            else -> {
+                                requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                            }
+                        }
                     }
                     1 -> selectImageLauncher.launch("image/*")
                     2 -> dialog.dismiss()
