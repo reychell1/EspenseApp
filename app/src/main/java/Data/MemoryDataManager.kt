@@ -12,15 +12,17 @@ object MemoryDataManager : IDataManager {
     private var nextCategoryId = 1
 
     init {
-        val foodCategory = Category(nextCategoryId++, "Food")
+        val foodCategory = Category(nextCategoryId++, "Food expenses")
         val transportCategory = Category(nextCategoryId++, "Transport")
-        val incomeCategory = Category(nextCategoryId++, "Income")
-        val housingCategory = Category(nextCategoryId++, "Housing")
-        categories.addAll(listOf(foodCategory, transportCategory, incomeCategory, housingCategory))
+        val receiptsCategory = Category(nextCategoryId++, "Receipts")
+        val traveltCategory = Category(nextCategoryId++, "Travel")
+        val groserieCategory = Category(nextCategoryId++, "Groceries")
+        val housingCategory = Category(nextCategoryId++, "Others")
+        categories.addAll(listOf(foodCategory, transportCategory, receiptsCategory, housingCategory, groserieCategory))
 
         expenses.add(Expense(nextExpenseId++, "Dinner at Café", 24.50, foodCategory.CategoryId, LocalDate.of(2025, 9, 21), "Dinner with colleagues", ""))
         expenses.add(Expense(nextExpenseId++, "Metro pass", 50.00, transportCategory.CategoryId, LocalDate.of(2025, 9, 20), "Monthly public transport pass", ""))
-        expenses.add(Expense(nextExpenseId++, "Freelance project", 750.00, incomeCategory.CategoryId, LocalDate.of(2025, 9, 19), "Logo design for a client", ""))
+        expenses.add(Expense(nextExpenseId++, "Freelance project", 750.00, receiptsCategory.CategoryId, LocalDate.of(2025, 9, 19), "Logo design for a client", ""))
         expenses.add(Expense(nextExpenseId++, "Groceries", 85.30, foodCategory.CategoryId, LocalDate.of(2025, 9, 18), "Weekly grocery shopping", ""))
         expenses.add(Expense(nextExpenseId++, "Rent", 1200.00, housingCategory.CategoryId, LocalDate.of(2025, 9, 1), "Monthly rent payment", ""))
     }

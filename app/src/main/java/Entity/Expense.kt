@@ -8,7 +8,7 @@ class Expense {
     private var title: String =""
     private var amount: Double=0.0
     private var categoryId: Int=0
-    private lateinit var date: LocalDate
+    private var date: LocalDate = LocalDate.now()
     private var note: String=""
     private var receipt: String=""
 
