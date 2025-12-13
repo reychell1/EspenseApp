@@ -5,19 +5,23 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.Button
 import android.widget.EditText
 import android.widget.ListView
+import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import com.example.espenseapp.R
 import com.example.espenseapp.data.MemoryDataManager
+import com.google.android.material.floatingactionbutton.FloatingActionButton
+import java.text.NumberFormat
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var transactionAdapter: TransactionAdapter
     private lateinit var transactionsListView: ListView
     private lateinit var searchEditText: EditText
+    private lateinit var balanceAmountTextView: TextView
 
     private val activityLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (it.resultCode == Activity.RESULT_OK) {
@@ -29,12 +33,14 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnAddTransaction: Button = findViewById(R.id.btnAddTransaction)
+        val btnAddTransaction: FloatingActionButton = findViewById(R.id.btnAddTransaction)
         transactionsListView = findViewById(R.id.listTransactions)
         searchEditText = findViewById(R.id.etSearch)
+        balanceAmountTextView = findViewById(R.id.tvBalanceAmount)
 
         setupListView()
         setupSearch()
+        updateBalance()
 
         btnAddTransaction.setOnClickListener {
             val intent = Intent(this, AddExpenseActivity::class.java)
@@ -72,5 +78,21 @@ class MainActivity : AppCompatActivity() {
         val expenses = MemoryDataManager.getAllExpenses()
         transactionAdapter.updateData(expenses)
         searchEditText.text.clear()
+        updateBalance()
+    }
+
+    private fun updateBalance() {
+        val expenses = MemoryDataManager.getAllExpenses()
+        val incomeCategory = MemoryDataManager.getAllCategories().find { it.Name == "Income" }
+        var total = 0.0
+        for (expense in expenses) {
+            if (expense.Category == incomeCategory?.CategoryId) {
+                total += expense.Amount
+            } else {
+                total -= expense.Amount
+            }
+        }
+        val format = NumberFormat.getCurrencyInstance(Locale.US)
+        balanceAmountTextView.text = format.format(total)
     }
 }

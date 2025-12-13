@@ -11,8 +11,8 @@ android {
     defaultConfig {
         applicationId = "com.example.espenseapp"
         minSdk = 34
-        targetSdk = 35
-        versionCode = 1
+        targetSdk = 34
+        versionCode =1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
