@@ -1,8 +1,7 @@
-package com.example.expenseease.controller
+package com.example.espenseapp.controller
 
-import Entity.Expense
-import com.example.expenseease.data.MemoryDataManager
-
+import com.example.espenseapp.entity.Expense
+import com.example.espenseapp.data.MemoryDataManager
 
 class ExpenseController {
 

@@ -1,4 +1,4 @@
-package Entity
+package com.example.espenseapp.entity
 
 import java.time.LocalDate
 
@@ -12,9 +12,6 @@ class Expense {
     private var note: String=""
     private var receipt: String=""
 
-
-
-
     constructor()
 
     constructor(expenseId: Int, title: String, amount: Double, categoryId: Int, date: LocalDate, note: String, receipt: String)
@@ -25,7 +22,8 @@ class Expense {
         this.amount=amount
         this.categoryId=categoryId
         this.date=date
-
+        this.note = note
+        this.receipt = receipt
     }
 
     var ExpenseId: Int
@@ -44,9 +42,15 @@ class Expense {
         get() = this.categoryId
         set(value) {this.categoryId=value}
 
-
-
     var Date: LocalDate
         get() = this.date
         set(value) {this.date=value}
+        
+    var Note: String
+        get() = this.note
+        set(value) {this.note=value}
+        
+    var Receipt: String
+        get() = this.receipt
+        set(value) {this.receipt=value}
 }

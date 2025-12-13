@@ -1,11 +1,9 @@
-package com.example.expenseease.data
+package com.example.espenseapp.data
 
-import Entity.Category
-import Entity.Expense
-
+import com.example.espenseapp.entity.Category
+import com.example.espenseapp.entity.Expense
 
 interface IDataManager {
-
     fun createExpense(expense: Expense)
     fun getAllExpenses(): List<Expense>
     fun updateExpense(expense: Expense)
